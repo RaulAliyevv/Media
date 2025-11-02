@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorem Ipsum Generator</title>
+<style>
+body {
+font-family: Georgia, serif;
+background-color: #f2f0ed;
+color: #222;
+margin: 0;
+padding: 0;
+line-height: 1.6;
+}
+
+header {
+text-align: center;
+padding: 20px;
+}
+
+header h1 {
+font-size: 40px;
+margin-bottom: 0;
+}
+
+header p {
+font-style: italic;
+color: #666;
+margin-top: 5px;
+}
+
+nav {
+text-align: center;
+background: #e5e2de;
+padding: 8px;
+}
+
+nav a {
+margin: 0 8px;
+text-decoration: none;
+color: #555;
+font-size: 14px;
+}
+
+nav a:hover {
+text-decoration: underline;
+}
+
+main {
+max-width: 900px;
+margin: 20px auto;
+padding: 20px;
+background: white;
+border-radius: 6px;
+box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+margin-top: 25px;
+color: #333;
+}
+
+section {
+margin-bottom: 25px;
+}
+
+.generator {
+margin-top: 30px;
+padding: 15px;
+background: #f9f9f9;
+border: 1px solid #ccc;
+border-radius: 5px;
+}
+
+.generator input[type="number"] {
+width: 70px;
+padding: 5px;
+margin: 0 10px;
+}
+
+.generator label {
+margin-right: 10px;
+}
+
+.generator button {
+padding: 8px 15px;
+border: none;
+background-color: #444;
+color: white;
+border-radius: 4px;
+cursor: pointer;
+}
+
+.generator button:hover {
+background-color: #222;
+}
+
+#output {
+margin-top: 20px;
+background: #fff;
+border: 1px solid #ccc;
+padding: 15px;
+border-radius: 5px;
+min-height: 100px;
+white-space: pre-wrap;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 13px;
+color: #555;
+}
+
+footer a {
+color: #666;
+text-decoration: none;
+}
+
+footer a:hover {
+text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="#">Deutsch</a>
+<a href="#">Español</a>
+<a href="#">Français</a>
+<a href="#">Italiano</a>
+<a href="#">Português</a>
+<a href="#">Türkçe</a>
+<a href="#">Русский</a>
+</nav>
+
+<header>
+<h1>Lorem Ipsum</h1>
+<p>“Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit...”</p>
+<p>There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain...</p>
+</header>
+
+<main>
+<section>
+<h2>What is Lorem Ipsum?</h2>
+<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
+standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make
+a type specimen book.</p>
+</section>
+
+<section>
+<h2>Where does it come from?</h2>
+<p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature
+from 45 BC, making it over 2000 years old.</p>
+</section>
+
+<section>
+<h2>Why do we use it?</h2>
+<p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
+Using Lorem Ipsum allows designers to focus on layout instead of meaningful content.</p>
+</section>
+
+<section>
+<h2>Generate Your Own Lorem Ipsum</h2>
+<div class="generator">
+<label for="amount">Generate:</label>
+<input type="number" id="amount" value="3" min="1" max="10">
+<label><input type="radio" name="type" value="paragraphs" checked> Paragraphs</label>
+<label><input type="radio" name="type" value="words"> Words</label>
+<button id="generateBtn">Generate Lorem Ipsum</button>
+
+<div id="output"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<p>The standard Lorem Ipsum passage, used since the 1500s.</p>
+<p>Made with ❤️ by <a href="#">YourName</a></p>
+</footer>
+
+<script>
+const loremText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
+
+document.getElementById("generateBtn").addEventListener("click", function() {
+const amount = parseInt(document.getElementById("amount").value);
+const type = document.querySelector('input[name="type"]:checked').value;
+const output = document.getElementById("output");
+
+let result = "";
+
+if (type === "words") {
+const words = loremText.split(" ");
+for (let i = 0; i < amount; i++) {
+result += words[i % words.length] + " ";
+}
+} else {
+for (let i = 0; i < amount; i++) {
+result += loremText + "\n\n";
+}
+}
+
+output.textContent = result.trim();
+});
+</script>
+</body>
+</html>
